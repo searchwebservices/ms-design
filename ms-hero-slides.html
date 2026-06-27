@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&S — Hero Slide Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bone: #f4f0e8;
+  --bone-dim: #e8e3d8;
+  --terracotta: #CE603E;
+  --terra-mid: #9B5B3A;
+  --charcoal: #0e0e0e;
+  --warm-dark: #14120f;
+  --sand: #8b7d6b;
+  --cream-text: rgba(244,240,232,0.88);
+  --serif: 'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--charcoal); }
+
+/* ── Slide System ────────────────────────────────── */
+#slide-track { position: fixed; inset: 0; }
+
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+
+/* ── WebGL containers ────────────────────────────── */
+.webgl-wrap {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+.webgl-wrap canvas {
+  display: block; width: 100% !important; height: 100% !important;
+}
+
+/* ── Shared hero content patterns ────────────────── */
+.ms-logo {
+  font-family: var(--serif); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--bone);
+  opacity: 0.6;
+}
+.ms-tag {
+  display: inline-block; font-family: var(--sans); font-size: 10px;
+  font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terracotta); margin-bottom: 20px;
+}
+.ms-headline {
+  font-family: var(--serif); font-weight: 300; line-height: 1.1;
+  color: var(--bone);
+}
+.ms-sub {
+  font-family: var(--sans); font-weight: 300; line-height: 1.6;
+  color: var(--cream-text); opacity: 0.72;
+}
+.ms-cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cta-primary {
+  display: inline-block; padding: 11px 26px;
+  background: var(--terracotta); color: var(--bone);
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: none; cursor: pointer;
+}
+.cta-ghost {
+  display: inline-block; padding: 10px 24px;
+  border: 1px solid rgba(244,240,232,0.28); color: var(--bone);
+  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; background: transparent;
+}
+.divider-terra {
+  width: 32px; height: 1px; background: var(--terracotta); margin-bottom: 24px;
+}
+
+/* ── SLIDE 1 — Full Bleed Split (Human #1) ────────── */
+#s1 { background: var(--warm-dark); }
+#s1 .img-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104451_fdf32b9d-1efc-4df1-85d0-29791e89c36c_min.webp');
+  background-size: cover; background-position: center 20%;
+}
+#s1 .img-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg,
+    rgba(14,12,9,0.97) 0%,
+    rgba(14,12,9,0.82) 38%,
+    rgba(14,12,9,0.28) 62%,
+    rgba(14,12,9,0.0) 100%);
+}
+#s1 .content {
+  position: absolute; top: 50%; left: 6%; transform: translateY(-50%);
+  max-width: 560px; z-index: 2;
+}
+#s1 .ms-headline { font-size: clamp(38px, 4.2vw, 72px); margin-bottom: 22px; }
+#s1 .ms-sub { font-size: clamp(13px, 1vw, 17px); max-width: 400px; margin-bottom: 36px; }
+
+/* ── SLIDE 2 — Cinematic Center (Human #2) ─────────── */
+#s2 { background: var(--warm-dark); }
+#s2 .img-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104454_78fabb40-babc-4025-b4ac-4a916d0c8da1_min.webp');
+  background-size: cover; background-position: center;
+}
+#s2 .img-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(14,12,9,0.2) 0%, rgba(14,12,9,0.75) 100%);
+}
+#s2 .content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px;
+}
+#s2 .glass-card {
+  background: rgba(14,12,9,0.72); backdrop-filter: blur(16px);
+  border-top: 2px solid var(--terracotta); border-bottom: 1px solid rgba(244,240,232,0.1);
+  padding: 52px 64px; max-width: 700px; text-align: center;
+}
+#s2 .ms-headline { font-size: clamp(32px, 4.5vw, 68px); margin-bottom: 20px; font-style: italic; }
+#s2 .ms-sub { font-size: 15px; margin-bottom: 36px; }
+#s2 .ms-cta-row { justify-content: center; }
+
+/* ── SLIDE 3 — Magazine Light (Object #1) ────────── */
+#s3 { background: var(--bone); }
+#s3 .layout {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 58% 42%;
+}
+#s3 .content-panel {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8% 6%;
+}
+#s3 .ms-tag { color: var(--terra-mid); }
+#s3 .ms-headline { color: var(--charcoal); font-size: clamp(44px, 5.6vw, 88px); font-weight: 700; line-height: 1.05; margin-bottom: 22px; }
+#s3 .ms-sub { color: #5a4f45; font-size: 17px; max-width: 420px; margin-bottom: 40px; }
+#s3 .cta-primary { background: var(--terra-mid); padding: 15px 34px; font-size: 13px; }
+#s3 .cta-ghost { border-color: rgba(20,18,15,0.2); color: var(--charcoal); padding: 14px 32px; font-size: 13px; }
+#s3 .divider-terra { background: var(--terra-mid); }
+#s3 .img-panel {
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104456_6d4bf7b2-70dd-4a02-af32-e1c054159f44_min.webp');
+  background-size: cover; background-position: center;
+}
+
+/* ── SLIDE 4 — Diagonal Slash (Object #2) ───────── */
+#s4 { background: var(--warm-dark); overflow: hidden; }
+#s4 .img-panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 62%;
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104459_8e6c7e21-5aec-4618-a783-7844c6c6a755_min.webp');
+  background-size: cover; background-position: center;
+  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+#s4 .img-panel::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(14,12,9,0.7) 0%, transparent 40%);
+  clip-path: none;
+}
+#s4 .slash-line {
+  position: absolute; top: 0; left: 38%; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent 5%, var(--terracotta) 30%, var(--terracotta) 70%, transparent 95%);
+  transform: skewX(-6deg);
+  z-index: 2;
+}
+#s4 .content {
+  position: absolute; top: 50%; left: 5%; transform: translateY(-50%);
+  max-width: 500px; z-index: 3;
+}
+#s4 .ms-headline { font-size: clamp(52px, 6.5vw, 100px); font-weight: 700; line-height: 1.0; letter-spacing: 0.01em; margin-bottom: 28px; }
+#s4 .ms-sub { font-size: 17px; max-width: 400px; margin-bottom: 36px; font-weight: 500; }
+
+/* ── SLIDE 5 — Oversized Type (Abstract #1) ─────── */
+#s5 { background: var(--warm-dark); }
+#s5 .img-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104509_e203a0a6-42b9-493e-b42f-9cfb12a654f1_min.webp');
+  background-size: cover; background-position: center;
+  opacity: 0.22;
+}
+#s5 .content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 7% 6%;
+}
+#s5 .top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+#s5 .mega-headline {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(56px, 10vw, 144px); line-height: 0.92; color: var(--bone);
+  max-width: 90%;
+}
+#s5 .bottom-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+#s5 .ms-sub { font-size: 13.5px; max-width: 340px; }
+
+/* ── SLIDE 6 — Top Float (Abstract #2) ──────────── */
+#s6 { background: var(--warm-dark); }
+#s6 #gb-wrap { position: absolute; inset: 0; }
+#s6 .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(14,12,9,0.68) 0%, rgba(14,12,9,0.25) 55%, transparent 100%);
+  z-index: 1;
+}
+#s6 .content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 80px 8%;
+}
+#s6 .ms-headline {
+  font-size: clamp(52px, 7vw, 112px);
+  font-weight: 700; line-height: 1.0; letter-spacing: 0.01em; margin-bottom: 32px;
+}
+#s6 .ms-sub { font-size: 15px; max-width: 460px; margin-bottom: 44px; }
+#s6 .cta-stack {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+}
+#s6 .cta-stack .cta-primary,
+#s6 .cta-stack .cta-ghost { padding: 18px 40px; font-size: 13px; min-width: 270px; }
+
+/* ── SLIDE 8 — Brutalist Grid (Texture #2) ──────── */
+#s8 { background: var(--bone); }
+#s8 .layout {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 64% 36%;
+}
+#s8 .img-col {
+  background-image: url('https://d8j0ntlcm91z4.cloudfront.net/user_3F1Rh9awR1rLDQWXOv0kE5EHil2/hf_20260626_104548_488ad3ed-a37e-4db0-8ce5-50270d15324f_min.webp');
+  background-size: cover; background-position: center;
+}
+#s8 .content-col {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8% 7%; background: var(--charcoal);
+  border-left: 3px solid var(--terracotta);
+}
+#s8 .ms-headline { font-size: clamp(24px, 2.8vw, 46px); margin-bottom: 22px; }
+#s8 .ms-sub { font-size: 13px; margin-bottom: 32px; }
+
+/* ── SLIDE 9 — Plasma ───────────────────────────── */
+#s9 { background: var(--charcoal); }
+#s9 .content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 8%;
+}
+#s9 .content-inner { max-width: 540px; }
+#s9 .ms-headline { font-size: clamp(36px, 4.2vw, 70px); margin-bottom: 22px; font-style: italic; }
+#s9 .ms-sub { font-size: 14.5px; max-width: 380px; margin-bottom: 36px; }
+
+/* ── SLIDE 10 — SideRays (two-column) ───────────── */
+#s10 { background: #08060a; }
+#s10 .s10-layout {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: row;
+}
+#s10 .s10-left {
+  width: 50%; display: flex; flex-direction: column;
+  justify-content: center; padding: 60px 5% 60px 8%;
+}
+#s10 .s10-left .ms-headline {
+  font-size: clamp(48px, 6.5vw, 100px);
+  font-weight: 700; line-height: 1.0; letter-spacing: 0.01em; margin-bottom: 20px;
+}
+#s10 .s10-left .ms-sub { font-size: 16px; max-width: 480px; margin-bottom: 32px; }
+#s10 .s10-left .ms-cta-row { justify-content: flex-start; gap: 14px; }
+#s10 .s10-left .divider-terra { margin-left: 0; }
+#s10 .s10-right {
+  width: 50%; display: flex;
+  align-items: center; justify-content: center;
+  padding: 60px 8% 60px 4%;
+}
+#s10 .svc-spotlight { text-align: center; }
+#s10 .svc-img {
+  width: min(40vw, 430px); height: min(40vw, 430px);
+  object-fit: cover; display: block; border-radius: 4px;
+  opacity: 1; transition: opacity 0.3s ease;
+}
+#s10 .svc-img.fading { opacity: 0; }
+#s10 .svc-label {
+  font-family: var(--sans); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--bone); margin-top: 16px;
+  opacity: 1; transition: opacity 0.3s ease;
+}
+#s10 .svc-label.fading { opacity: 0; }
+
+/* ── SLIDE 11 — Strands ─────────────────────────── */
+#s11 { background: var(--charcoal); }
+#s11 #strands-wrap {
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: auto;
+  width: 50%;
+}
+#s11 .content {
+  position: absolute; top: 0; left: 50%; right: 0; bottom: 0;
+  z-index: 2; display: flex; flex-direction: column; justify-content: center;
+  padding: 72px 64px; text-align: left;
+}
+#s11 .ms-headline {
+  font-size: clamp(54px, 7.8vw, 122px);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: 0.02em;
+  margin-bottom: 36px;
+  max-width: none;
+}
+#s11 .ms-sub { font-size: 15px; max-width: 440px; margin-bottom: 32px; }
+#s11 .ms-cta-row { justify-content: flex-start; }
+#s11 .divider-terra { margin-left: 0; }
+
+/* ── SLIDE 12 — LightPillar ─────────────────────── */
+#s12 { background: #060302; }
+#s12 .pillar-overlay-img {
+  position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+  z-index: 3; width: 32%; max-width: 380px;
+}
+#s12 .pillar-overlay-img img {
+  width: 100%; display: block;
+  box-shadow: 0 0 80px rgba(206,96,62,0.2), 0 0 0 1px rgba(206,96,62,0.12);
+}
+#s12 .content {
+  position: absolute; top: 50%; left: 5%; transform: translateY(-50%);
+  z-index: 4; max-width: 500px;
+}
+#s12 .ms-headline { font-size: clamp(32px, 4vw, 66px); margin-bottom: 20px; }
+#s12 .ms-sub { font-size: 14px; max-width: 360px; margin-bottom: 32px; }
+
+/* ── SLIDE 13 — Beams ───────────────────────────── */
+#s13 { background: #000000; }
+#s13 .content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 14%;
+}
+#s13 .content-inner { text-align: center; max-width: 600px; }
+#s13 .ms-headline { font-size: clamp(34px, 4.5vw, 72px); margin-bottom: 20px; font-style: italic; }
+#s13 .ms-sub { font-size: 15px; margin-bottom: 36px; }
+#s13 .ms-cta-row { justify-content: center; }
+#s13 .divider-terra { margin: 0 auto 20px; }
+
+/* ── Navigation ─────────────────────────────────── */
+.deck-nav {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 20px; z-index: 9999;
+  background: rgba(14,12,9,0.72); backdrop-filter: blur(12px);
+  border: 1px solid rgba(244,240,232,0.1); padding: 10px 22px;
+  border-radius: 40px;
+}
+.deck-nav button {
+  background: none; border: none; color: var(--bone);
+  font-size: 18px; cursor: pointer; padding: 4px 10px;
+  opacity: 0.7; transition: opacity 0.2s; font-family: var(--sans);
+}
+.deck-nav button:hover { opacity: 1; }
+#slide-label {
+  font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em;
+  color: var(--cream-text); min-width: 50px; text-align: center;
+  text-transform: uppercase;
+}
+
+.slide-type-badge {
+  position: fixed; top: 24px; right: 28px; z-index: 9999;
+  font-family: var(--sans); font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--sand); opacity: 0.5;
+}
+
+.keyboard-hint {
+  position: fixed; top: 24px; left: 28px; z-index: 9999;
+  font-family: var(--sans); font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sand); opacity: 0.4;
+}
+</style>
+</head>
+<body>
+
+<div id="slide-track">
+
+  <!-- ── S01 Strands (ReactBits) ── -->
+  <section class="slide" id="s11">
+    <div class="webgl-wrap" id="strands-wrap"></div>
+    <div class="content">
+      <span class="ms-tag">ReactBits Strands</span>
+      <div class="divider-terra"></div>
+      <h1 class="ms-headline">Blindamos<br>tu patrimonio<br>como si fuera<br>el nuestro.</h1>
+      <p class="ms-sub" style="margin: 24px 0 36px;">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+      <div class="ms-cta-row">
+        <button class="cta-primary">Conoce nuestros servicios</button>
+        <button class="cta-ghost">Habla con nosotros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S02 Diagonal Slash — Object #2 ── -->
+  <section class="slide" id="s4">
+    <div class="img-panel"></div>
+    <div class="slash-line"></div>
+    <div class="content">
+      <span class="ms-tag">M&S / Hero v4 — Diagonal</span>
+      <div class="divider-terra"></div>
+      <h1 class="ms-headline">Blindamos tu<br>patrimonio<br>como si fuera<br>el nuestro.</h1>
+      <p class="ms-sub" style="margin: 24px 0 36px;">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+      <div class="ms-cta-row">
+        <button class="cta-primary">Conoce nuestros servicios</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S02 Cinematic Center — Human #2 ── -->
+  <section class="slide" id="s2">
+    <div class="img-bg"></div>
+    <div class="content">
+      <div class="glass-card">
+        <span class="ms-tag">Asesoría de Alto Patrimonio</span>
+        <h1 class="ms-headline">Blindamos tu patrimonio<br>como si fuera el nuestro.</h1>
+        <p class="ms-sub">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+        <div class="ms-cta-row">
+          <button class="cta-primary">Conoce nuestros servicios</button>
+          <button class="cta-ghost">Habla con nosotros</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S03 Magazine Light — Object #1 ── -->
+  <section class="slide" id="s3">
+    <div class="layout">
+      <div class="content-panel">
+        <span class="ms-logo" style="color:#5a4f45;">M&S / Hero v3 — Magazine Light</span>
+        <br><br>
+        <div class="divider-terra"></div>
+        <span class="ms-tag">Estructuración Patrimonial</span>
+        <h1 class="ms-headline">Blindamos tu patrimonio<br>como si fuera el nuestro.</h1>
+        <p class="ms-sub">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+        <div class="ms-cta-row">
+          <button class="cta-primary">Conoce nuestros servicios</button>
+          <button class="cta-ghost">Habla con nosotros</button>
+        </div>
+      </div>
+      <div class="img-panel"></div>
+    </div>
+  </section>
+
+  <!-- ── S06 Top Float — Abstract #2 ── -->
+  <section class="slide" id="s6">
+    <div class="webgl-wrap" id="gb-wrap"></div>
+    <div class="overlay"></div>
+    <div class="content">
+      <span class="ms-tag">M&S / Hero v6 — Top Float</span>
+      <div class="divider-terra"></div>
+      <h1 class="ms-headline">Blindamos<br>tu patrimonio<br>como si fuera<br>el nuestro.</h1>
+      <p class="ms-sub">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+      <div class="cta-stack">
+        <button class="cta-primary">Conoce nuestros servicios</button>
+        <button class="cta-ghost">Habla con nosotros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S10 SideRays (ReactBits) ── -->
+  <section class="slide" id="s10">
+    <div class="webgl-wrap" id="siderays-wrap"></div>
+    <div class="s10-layout">
+      <div class="s10-left">
+        <span class="ms-tag">ReactBits SideRays</span>
+        <div class="divider-terra"></div>
+        <h1 class="ms-headline">Blindamos<br>tu patrimonio<br>como si fuera<br>el nuestro.</h1>
+        <p class="ms-sub">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+        <div class="ms-cta-row">
+          <button class="cta-primary">Conoce nuestros servicios</button>
+          <button class="cta-ghost">Habla con nosotros</button>
+        </div>
+      </div>
+      <div class="s10-right">
+        <div class="svc-spotlight">
+          <img class="svc-img" src="https://mendozasantiago.netlify.app/public/images/services/fiscal.webp" alt="Fiscal">
+          <p class="svc-label">Fiscal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S13 Beams (ReactBits) ── -->
+  <section class="slide" id="s13">
+    <div class="webgl-wrap" id="beams-wrap"></div>
+    <div class="content">
+      <div class="content-inner">
+        <div class="divider-terra"></div>
+        <span class="ms-tag">ReactBits Beams</span>
+        <h1 class="ms-headline">Blindamos tu patrimonio<br>como si fuera el nuestro.</h1>
+        <p class="ms-sub" style="margin-bottom:32px;">Asesoría fiscal, legal y patrimonial para empresas y familias con visión de largo plazo.</p>
+        <div class="ms-cta-row" style="justify-content:center;">
+          <button class="cta-primary">Conoce nuestros servicios</button>
+          <button class="cta-ghost">Habla con nosotros</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /slide-track -->
+
+<!-- Navigation -->
+<nav class="deck-nav">
+  <button id="prev">&#8592;</button>
+  <span id="slide-label">01 / 13</span>
+  <button id="next">&#8594;</button>
+</nav>
+
+<div class="slide-type-badge" id="type-badge">Image</div>
+<div class="keyboard-hint">← → arrows to navigate</div>
+
+<script type="module">
+import { Renderer, Program, Mesh, Triangle } from 'https://esm.sh/ogl@1.0.11';
+import * as THREE from 'https://esm.sh/three@0.170.0';
+
+// ── Slide state ──────────────────────────────────────────────
+const TOTAL = 7;
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const label = document.getElementById('slide-label');
+const badge = document.getElementById('type-badge');
+const BADGE_TYPES = {
+  0:'Strands',
+  1:'Image', 2:'Image', 3:'Image',
+  4:'GradBlinds',
+  5:'SideRays', 6:'Beams'
+};
+
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function goto(n) {
+  slides[current].classList.remove('active');
+  current = ((n % TOTAL) + TOTAL) % TOTAL;
+  slides[current].classList.add('active');
+  label.textContent = `${pad(current+1)} / ${pad(TOTAL)}`;
+  badge.textContent = BADGE_TYPES[current] || '';
+  if (!initialized[current] && (current === 0 || current === 4 || current >= 5)) {
+    initWebGL(current);
+    initialized[current] = true;
+  }
+  Object.keys(rafs).forEach(k => {
+    if (parseInt(k) !== current) pauseWebGL(parseInt(k));
+    else resumeWebGL(parseInt(k));
+  });
+}
+
+document.getElementById('prev').onclick = () => goto(current - 1);
+document.getElementById('next').onclick = () => goto(current + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goto(current + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goto(current - 1);
+});
+
+// init first slide — set badge and trigger WebGL init
+slides[0].classList.add('active');
+label.textContent = `01 / ${pad(TOTAL)}`;
+badge.textContent = BADGE_TYPES[0] || '';
+setTimeout(() => {
+  if (!initialized[0]) { initWebGL(0); initialized[0] = true; }
+}, 100);
+
+// ── WebGL state ──────────────────────────────────────────────
+const initialized = {};
+const rafs = {};     // slideIdx → rafId
+const loops = {};    // slideIdx → loop function (accepts t)
+const paused = {};   // slideIdx → bool
+
+function pauseWebGL(idx) { paused[idx] = true; }
+function resumeWebGL(idx) {
+  if (paused[idx] && loops[idx]) {
+    paused[idx] = false;
+    rafs[idx] = requestAnimationFrame(loops[idx]);
+  }
+}
+
+function startLoop(idx, fn) {
+  paused[idx] = false;
+  const tick = t => {
+    if (paused[idx]) return;
+    fn(t);
+    rafs[idx] = requestAnimationFrame(tick);
+  };
+  loops[idx] = tick; // store tick so resumeWebGL re-enters the self-scheduling closure
+  rafs[idx] = requestAnimationFrame(tick);
+}
+
+// ── Dispatch ──────────────────────────────────────────────────
+function initWebGL(idx) {
+  if (idx === 0) initStrands();
+  if (idx === 4) initGradientBlinds();
+  if (idx === 5) initSideRays();
+  if (idx === 6) initBeams();
+}
+
+// ── Helper: hex → [r,g,b] 0-1 ─────────────────────────────────
+function hex2rgb(hex) {
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return m ? [parseInt(m[1],16)/255, parseInt(m[2],16)/255, parseInt(m[3],16)/255] : [1,1,1];
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 06 — GRADIENT BLINDS (OGL, WebGL1)
+// ─────────────────────────────────────────────────────────────
+function initGradientBlinds() {
+  const wrap  = document.getElementById('gb-wrap');
+  const slide = document.getElementById('s6');
+
+  let renderer;
+  try { renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio||1,2), alpha: false, antialias: true }); }
+  catch(e) { return; }
+  const gl = renderer.gl;
+  const canvas = gl.canvas;
+  canvas.style.position = 'absolute'; canvas.style.inset = '0';
+  wrap.appendChild(canvas);
+
+  const vert = `attribute vec2 position;
+attribute vec2 uv;
+varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const frag = `#ifdef GL_ES
+precision mediump float;
+#endif
+uniform vec3  iResolution;
+uniform vec2  iMouse;
+uniform float iTime;
+uniform float uAngle;
+uniform float uNoise;
+uniform float uBlindCount;
+uniform float uSpotlightRadius;
+uniform float uSpotlightSoftness;
+uniform float uSpotlightOpacity;
+uniform float uMirror;
+uniform float uDistort;
+uniform float uShineFlip;
+uniform vec3  uColor0; uniform vec3 uColor1; uniform vec3 uColor2; uniform vec3 uColor3;
+uniform vec3  uColor4; uniform vec3 uColor5; uniform vec3 uColor6; uniform vec3 uColor7;
+uniform int   uColorCount;
+varying vec2  vUv;
+float rand(vec2 co){ return fract(sin(dot(co,vec2(12.9898,78.233)))*43758.5453); }
+vec2 rotate2D(vec2 p,float a){ float c=cos(a);float s=sin(a);return mat2(c,-s,s,c)*p; }
+vec3 getGradientColor(float t){
+  float tt=clamp(t,0.0,1.0); int count=uColorCount; if(count<2)count=2;
+  float scaled=tt*float(count-1); float seg=floor(scaled); float f=fract(scaled);
+  if(seg<1.0) return mix(uColor0,uColor1,f);
+  if(seg<2.0&&count>2) return mix(uColor1,uColor2,f);
+  if(seg<3.0&&count>3) return mix(uColor2,uColor3,f);
+  if(seg<4.0&&count>4) return mix(uColor3,uColor4,f);
+  if(seg<5.0&&count>5) return mix(uColor4,uColor5,f);
+  if(seg<6.0&&count>6) return mix(uColor5,uColor6,f);
+  if(seg<7.0&&count>7) return mix(uColor6,uColor7,f);
+  if(count>7) return uColor7; if(count>6) return uColor6; if(count>5) return uColor5;
+  if(count>4) return uColor4; if(count>3) return uColor3; if(count>2) return uColor2;
+  return uColor1;
+}
+void mainImage(out vec4 fragColor,in vec2 fragCoord){
+  vec2 uv0=fragCoord.xy/iResolution.xy;
+  float aspect=iResolution.x/iResolution.y;
+  vec2 p=uv0*2.0-1.0; p.x*=aspect;
+  vec2 pr=rotate2D(p,uAngle); pr.x/=aspect;
+  vec2 uv=pr*0.5+0.5;
+  vec2 uvMod=uv;
+  if(uDistort>0.0){ float a=uvMod.y*6.0;float b=uvMod.x*6.0;float w=0.01*uDistort; uvMod.x+=sin(a)*w; uvMod.y+=cos(b)*w; }
+  float t=uvMod.x;
+  if(uMirror>0.5){ t=1.0-abs(1.0-2.0*fract(t)); }
+  vec3 base=getGradientColor(t);
+  vec2 offset=vec2(iMouse.x/iResolution.x,iMouse.y/iResolution.y);
+  float d=length(uv0-offset);
+  float r=max(uSpotlightRadius,1e-4); float dn=d/r;
+  float spot=(1.0-2.0*pow(dn,uSpotlightSoftness))*uSpotlightOpacity;
+  vec3 cir=vec3(spot);
+  float stripe=fract(uvMod.x*max(uBlindCount,1.0));
+  if(uShineFlip>0.5) stripe=1.0-stripe;
+  vec3 ran=vec3(stripe);
+  vec3 col=cir+base-ran;
+  col+=(rand(gl_FragCoord.xy+iTime)-0.5)*uNoise;
+  fragColor=vec4(clamp(col,0.0,1.0),1.0);
+}
+void main(){ vec4 c; mainImage(c,vUv*iResolution.xy); gl_FragColor=c; }`;
+
+  const hr = h => { const c=h.replace('#',''); return [parseInt(c.slice(0,2),16)/255,parseInt(c.slice(2,4),16)/255,parseInt(c.slice(4,6),16)/255]; };
+  const stops = ['#0d0a08','#CE603E','#faf8f5','#a89f91','#73625B','#0d0a08'];
+  const padded = [...stops]; while (padded.length < 8) padded.push(padded[padded.length-1]);
+  const ca = padded.map(hr);
+
+  const uniforms = {
+    iResolution:        { value: [wrap.offsetWidth, wrap.offsetHeight, 1] },
+    iMouse:             { value: [wrap.offsetWidth/2, wrap.offsetHeight/2] },
+    iTime:              { value: 0 },
+    uAngle:             { value: 12 * Math.PI / 180 },
+    uNoise:             { value: 0.18 },
+    uBlindCount:        { value: 12 },
+    uSpotlightRadius:   { value: 0.55 },
+    uSpotlightSoftness: { value: 0.85 },
+    uSpotlightOpacity:  { value: 0.88 },
+    uMirror:            { value: 0 },
+    uDistort:           { value: 0 },
+    uShineFlip:         { value: 0 },
+    uColor0: { value: ca[0] }, uColor1: { value: ca[1] },
+    uColor2: { value: ca[2] }, uColor3: { value: ca[3] },
+    uColor4: { value: ca[4] }, uColor5: { value: ca[5] },
+    uColor6: { value: ca[6] }, uColor7: { value: ca[7] },
+    uColorCount: { value: stops.length }
+  };
+
+  const geo  = new Triangle(gl);
+  const prog = new Program(gl, { vertex: vert, fragment: frag, uniforms });
+  const mesh = new Mesh(gl, { geometry: geo, program: prog });
+
+  let mouseTarget = [wrap.offsetWidth/2, wrap.offsetHeight/2];
+  const dampening = 0.1;
+
+  // Capture pointer moves over the whole slide (content layer is on top)
+  slide.addEventListener('pointermove', e => {
+    const rect = wrap.getBoundingClientRect();
+    const scale = renderer.dpr || 1;
+    mouseTarget = [
+      (e.clientX - rect.left) * scale,
+      (rect.height - (e.clientY - rect.top)) * scale
+    ];
+  });
+
+  const resize = () => {
+    renderer.setSize(wrap.offsetWidth, wrap.offsetHeight);
+    uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1];
+    uniforms.uBlindCount.value = Math.min(12, Math.max(1, Math.floor(wrap.offsetWidth / 55)));
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  let lastT = 0;
+  startLoop(4, t => {
+    uniforms.iTime.value = t * 0.001;
+    const dt = lastT ? (t - lastT) / 1000 : 0;
+    lastT = t;
+    const factor = dt > 0 ? Math.min(1, 1 - Math.exp(-dt / Math.max(1e-4, dampening))) : 0;
+    const cur = uniforms.iMouse.value;
+    cur[0] += (mouseTarget[0] - cur[0]) * factor;
+    cur[1] += (mouseTarget[1] - cur[1]) * factor;
+    renderer.render({ scene: mesh });
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 09 — PLASMA — REMOVED
+// ─────────────────────────────────────────────────────────────
+function initPlasma_REMOVED() {
+  const wrap = document.getElementById('plasma-wrap');
+  const customColor = hex2rgb('#CE603E');
+
+  let renderer;
+  try {
+    renderer = new Renderer({ webgl: 2, alpha: true, antialias: false,
+      dpr: Math.min(window.devicePixelRatio || 1, 2) });
+  } catch(e) { return; }
+  const gl = renderer.gl;
+  const canvas = gl.canvas;
+  canvas.style.position = 'absolute';
+  canvas.style.inset = '0';
+  wrap.appendChild(canvas);
+
+  const vert = `#version 300 es
+precision highp float;
+in vec2 position;
+in vec2 uv;
+out vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const frag = `#version 300 es
+precision highp float;
+uniform vec2 iResolution;
+uniform float iTime;
+uniform vec3 uCustomColor;
+uniform float uSpeed;
+uniform float uScale;
+uniform float uOpacity;
+out vec4 fragColor;
+
+void mainImage(out vec4 o, vec2 C) {
+  vec2 center = iResolution.xy * 0.5;
+  C = (C - center) / uScale + center;
+  float i, d, z, T = iTime * uSpeed;
+  vec3 O, p, S;
+  for (vec2 r = iResolution.xy, Q; ++i < 60.; O += o.w/d*o.xyz) {
+    p = z*normalize(vec3(C-.5*r,r.y)); p.z -= 4.; S = p;
+    d = p.y-T;
+    p.x += .4*(1.+p.y)*sin(d + p.x*0.1)*cos(.34*d + p.x*0.05);
+    Q = p.xz *= mat2(cos(p.y+vec4(0,11,33,0)-T));
+    z+= d = abs(sqrt(length(Q*Q)) - .25*(5.+S.y))/3.+8e-4;
+    o = 1.+sin(S.y+p.z*.5+S.z-length(S-p)+vec4(2,1,0,8));
+  }
+  o.xyz = tanh(O/1e4);
+}
+bool f1(float x){ return !(isnan(x)||isinf(x)); }
+void main() {
+  vec4 o = vec4(0.0);
+  mainImage(o, gl_FragCoord.xy);
+  vec3 rgb = vec3(f1(o.r)?o.r:0.,f1(o.g)?o.g:0.,f1(o.b)?o.b:0.);
+  float intensity = (rgb.r+rgb.g+rgb.b)/3.0;
+  vec3 finalColor = intensity * uCustomColor;
+  float alpha = length(rgb) * uOpacity;
+  fragColor = vec4(finalColor, alpha);
+}`;
+
+  const geo = new Triangle(gl);
+  const prog = new Program(gl, {
+    vertex: vert, fragment: frag,
+    uniforms: {
+      iTime: { value: 0 },
+      iResolution: { value: new Float32Array([1,1]) },
+      uCustomColor: { value: new Float32Array(customColor) },
+      uSpeed: { value: 0.4 },
+      uScale: { value: 1.0 },
+      uOpacity: { value: 0.85 }
+    }
+  });
+  const mesh = new Mesh(gl, { geometry: geo, program: prog });
+
+  const resize = () => {
+    const r = wrap.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(r.width));
+    const h = Math.max(1, Math.floor(r.height));
+    renderer.setSize(w, h);
+    prog.uniforms.iResolution.value[0] = gl.drawingBufferWidth;
+    prog.uniforms.iResolution.value[1] = gl.drawingBufferHeight;
+  };
+  const ro = new ResizeObserver(resize);
+  ro.observe(wrap);
+  resize();
+  const t0 = performance.now();
+  startLoop(6, t => {
+    prog.uniforms.iTime.value = (t - t0) * 0.001;
+    renderer.render({ scene: mesh });
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 10 — SIDERAYS (OGL, WebGL1)
+// ─────────────────────────────────────────────────────────────
+function initSideRays() {
+  const wrap = document.getElementById('siderays-wrap');
+  const col1 = hex2rgb('#CE603E');
+  const col2 = hex2rgb('#9B5B3A');
+
+  let renderer;
+  try { renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio,2), alpha: true }); }
+  catch(e) { return; }
+  const gl = renderer.gl;
+  gl.canvas.style.position = 'absolute';
+  gl.canvas.style.inset = '0';
+  wrap.appendChild(gl.canvas);
+
+  const vert = `attribute vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const frag = `precision highp float;
+uniform float iTime;
+uniform vec2 iResolution;
+uniform float iSpeed;
+uniform vec3 iRayColor1;
+uniform vec3 iRayColor2;
+uniform float iIntensity;
+uniform float iSpread;
+uniform float iSaturation;
+uniform float iBlend;
+uniform float iFalloff;
+uniform float iOpacity;
+
+float rayStrength(vec2 raySource, vec2 rayRefDirection, vec2 coord, float seedA, float seedB, float speed) {
+  vec2 sourceToCoord = coord - raySource;
+  float cosAngle = dot(normalize(sourceToCoord), rayRefDirection);
+  return clamp(
+    (0.45 + 0.15 * sin(cosAngle * seedA + iTime * speed)) +
+    (0.3 + 0.2 * cos(-cosAngle * seedB + iTime * speed)),
+    0.0, 1.0) *
+    clamp((iResolution.x - length(sourceToCoord)) / iResolution.x, 0.5, 1.0);
+}
+
+void main() {
+  vec2 fragCoord = gl_FragCoord.xy;
+  vec2 coord = vec2(fragCoord.x, iResolution.y - fragCoord.y);
+  vec2 rayPos = vec2(iResolution.x * 1.1, -0.5 * iResolution.y);
+  float halfSpread = iSpread * 0.275;
+  vec2 rayRefDir1 = normalize(vec2(cos(0.785398 + halfSpread), sin(0.785398 + halfSpread)));
+  vec2 rayRefDir2 = normalize(vec2(cos(0.785398 - halfSpread), sin(0.785398 - halfSpread)));
+  vec4 rays1 = vec4(iRayColor1, 1.0) * rayStrength(rayPos, rayRefDir1, coord, 36.2214, 21.11349, iSpeed);
+  vec4 rays2 = vec4(iRayColor2, 1.0) * rayStrength(rayPos, rayRefDir2, coord, 22.3991, 18.0234, iSpeed * 0.2);
+  vec4 color = rays1 * (1.0 - iBlend) * 0.9 + rays2 * iBlend * 0.9;
+  float distanceToLight = length(fragCoord.xy - vec2(rayPos.x, iResolution.y - rayPos.y)) / iResolution.y;
+  float brightness = iIntensity * 0.4 / pow(max(distanceToLight, 0.001), iFalloff);
+  color.rgb *= brightness;
+  float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+  color.rgb = mix(vec3(gray), color.rgb, iSaturation);
+  color.a = max(color.r, max(color.g, color.b)) * iOpacity;
+  gl_FragColor = color;
+}`;
+
+  const uniforms = {
+    iTime: { value: 0 },
+    iResolution: { value: [1,1] },
+    iSpeed: { value: 2.5 },
+    iRayColor1: { value: col1 },
+    iRayColor2: { value: col2 },
+    iIntensity: { value: 2.2 },
+    iSpread: { value: 2.0 },
+    iSaturation: { value: 1.4 },
+    iBlend: { value: 0.6 },
+    iFalloff: { value: 1.6 },
+    iOpacity: { value: 0.9 }
+  };
+  const geo = new Triangle(gl);
+  const prog = new Program(gl, { vertex: vert, fragment: frag, uniforms });
+  const mesh = new Mesh(gl, { geometry: geo, program: prog });
+
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = wrap;
+    renderer.setSize(w, h);
+    uniforms.iResolution.value = [w * renderer.dpr, h * renderer.dpr];
+  };
+  window.addEventListener('resize', resize);
+  resize();
+  startLoop(5, t => {
+    uniforms.iTime.value = t * 0.001;
+    renderer.render({ scene: mesh });
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 11 — STRANDS (OGL, WebGL2)
+// ─────────────────────────────────────────────────────────────
+function initStrands() {
+  const wrap = document.getElementById('strands-wrap');
+  const MAX_COLORS = 8;
+
+  let renderer;
+  try {
+    renderer = new Renderer({ webgl: 2, alpha: true, premultipliedAlpha: true, antialias: true });
+  } catch(e) { return; }
+  const gl = renderer.gl;
+  gl.clearColor(0,0,0,0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.canvas.style.position = 'absolute';
+  gl.canvas.style.inset = '0';
+  wrap.appendChild(gl.canvas);
+
+  const palette = ['#CE603E','#9B5B3A','#f4f0e8','#8b7d6b','#D4956B'];
+  function buildPalette(colors) {
+    const out = [];
+    for (let i = 0; i < MAX_COLORS; i++) {
+      const hex = colors[i] ?? colors[colors.length-1];
+      out.push(...hex2rgb(hex));
+    }
+    return out;
+  }
+
+  const VERT = `#version 300 es
+in vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const FRAG = `#version 300 es
+precision highp float;
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec3 uColors[8];
+uniform int uColorCount;
+uniform int uStrandCount;
+uniform float uSpeed;
+uniform float uAmplitude;
+uniform float uWaviness;
+uniform float uThickness;
+uniform float uGlow;
+uniform float uTaper;
+uniform float uSpread;
+uniform float uHueShift;
+uniform float uIntensity;
+uniform float uOpacity;
+uniform float uScale;
+uniform float uSaturation;
+out vec4 fragColor;
+const float PI = 3.14159265;
+vec3 samplePalette(float t) {
+  t = fract(t);
+  float scaled = t * float(uColorCount);
+  int idx = int(floor(scaled));
+  float blend = fract(scaled);
+  int nextIdx = idx + 1;
+  if (nextIdx >= uColorCount) nextIdx = 0;
+  return mix(uColors[idx], uColors[nextIdx], blend);
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+  uv /= max(uScale, 0.0001);
+  float e = 0.06 + uIntensity * 0.94;
+  float env = pow(max(cos(uv.x * PI * 1.3), 0.0), uTaper);
+  vec3 col = vec3(0.0);
+  for (int i = 0; i < 12; i++) {
+    if (i >= uStrandCount) break;
+    float fi = float(i);
+    float ph = fi * 1.7 * uSpread;
+    float freq = (2.0 + fi * 0.35) * uWaviness;
+    float spd = 1.4 + fi * 1.2;
+    float tt = uTime * uSpeed;
+    float w = sin(uv.x * freq + tt * spd + ph) * 0.60
+            + sin(uv.x * freq * 1.1 - tt * spd * 0.7 + ph * 1.7) * 0.40;
+    float amp = (0.1 + 0.02 * e) * env * uAmplitude;
+    float y = w * amp;
+    float d = abs(uv.y - y);
+    float thick = (0.001 + 0.05 * e) * (0.35 + env) * uThickness;
+    float g = thick / (d + thick * 0.45);
+    g = g * g;
+    float h = fi / float(uStrandCount) + uv.x * 0.30 + uTime * 0.04 + uHueShift;
+    col += samplePalette(h) * g * env;
+  }
+  col *= 0.45 + 0.7 * e;
+  col = 1.0 - exp(-col * uGlow);
+  float gray = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = max(mix(vec3(gray), col, uSaturation), 0.0);
+  float lum = max(max(col.r, col.g), col.b);
+  float alpha = clamp(lum, 0.0, 1.0) * uOpacity;
+  fragColor = vec4(col * uOpacity, alpha);
+}`;
+
+  const geo = new Triangle(gl);
+  if (geo.attributes.uv) delete geo.attributes.uv;
+
+  const prog = new Program(gl, {
+    vertex: VERT, fragment: FRAG,
+    uniforms: {
+      uTime: { value: 0 },
+      uResolution: { value: [wrap.offsetWidth, wrap.offsetHeight] },
+      uColors: { value: buildPalette(palette) },
+      uColorCount: { value: palette.length },
+      uStrandCount: { value: 6 },
+      uSpeed: { value: 0.5 },
+      uAmplitude: { value: 1.2 },
+      uWaviness: { value: 1.0 },
+      uThickness: { value: 0.8 },
+      uGlow: { value: 2.8 },
+      uTaper: { value: 3.0 },
+      uSpread: { value: 1.2 },
+      uHueShift: { value: 0 },
+      uIntensity: { value: 0.7 },
+      uOpacity: { value: 1.0 },
+      uScale: { value: 1.5 },
+      uSaturation: { value: 1.4 }
+    }
+  });
+  const mesh = new Mesh(gl, { geometry: geo, program: prog });
+
+  const resize = () => {
+    const w = wrap.offsetWidth;
+    const h = wrap.offsetHeight;
+    renderer.setSize(w, h);
+    prog.uniforms.uResolution.value = [w, h];
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  startLoop(0, t => {
+    prog.uniforms.uTime.value = t * 0.001;
+    renderer.render({ scene: mesh });
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 12 — LIGHTPILLAR — REMOVED
+// ─────────────────────────────────────────────────────────────
+function initLightPillar_REMOVED() {
+  const container = document.getElementById('lightpillar-wrap');
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, stencil: false, depth: false });
+  } catch(e) { return; }
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+  renderer.domElement.style.position = 'absolute';
+  renderer.domElement.style.inset = '0';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  function parseColor(hex) {
+    const c = new THREE.Color(hex);
+    return new THREE.Vector3(c.r, c.g, c.b);
+  }
+
+  const material = new THREE.ShaderMaterial({
+    vertexShader: `varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position, 1.0); }`,
+    fragmentShader: `precision highp float;
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec3 uTopColor;
+uniform vec3 uBottomColor;
+uniform float uIntensity;
+uniform float uGlowAmount;
+uniform float uPillarWidth;
+uniform float uPillarHeight;
+uniform float uNoiseIntensity;
+uniform float uRotCos;
+uniform float uRotSin;
+uniform float uPillarRotCos;
+uniform float uPillarRotSin;
+uniform float uWaveSin;
+uniform float uWaveCos;
+varying vec2 vUv;
+const float STEP_MULT = 1.0;
+const int MAX_ITER = 80;
+const int WAVE_ITER = 4;
+void main() {
+  vec2 uv = (vUv * 2.0 - 1.0) * vec2(uResolution.x / uResolution.y, 1.0);
+  uv = vec2(uPillarRotCos * uv.x - uPillarRotSin * uv.y, uPillarRotSin * uv.x + uPillarRotCos * uv.y);
+  vec3 ro = vec3(0.0, 0.0, -10.0);
+  vec3 rd = normalize(vec3(uv, 1.0));
+  float rotC = uRotCos; float rotS = uRotSin;
+  vec3 col = vec3(0.0);
+  float t = 0.1;
+  for(int i = 0; i < MAX_ITER; i++) {
+    vec3 p = ro + rd * t;
+    p.xz = vec2(rotC * p.x - rotS * p.z, rotS * p.x + rotC * p.z);
+    vec3 q = p;
+    q.y = p.y * uPillarHeight + uTime;
+    float freq = 1.0; float amp = 1.0;
+    for(int j = 0; j < WAVE_ITER; j++) {
+      q.xz = vec2(uWaveCos * q.x - uWaveSin * q.z, uWaveSin * q.x + uWaveCos * q.z);
+      q += cos(q.zxy * freq - uTime * float(j) * 2.0) * amp;
+      freq *= 2.0; amp *= 0.5;
+    }
+    float d = length(cos(q.xz)) - 0.2;
+    float bound = length(p.xz) - uPillarWidth;
+    float k = 4.0; float h = max(k - abs(d - bound), 0.0);
+    d = max(d, bound) + h * h * 0.0625 / k;
+    d = abs(d) * 0.15 + 0.01;
+    float grad = clamp((15.0 - p.y) / 30.0, 0.0, 1.0);
+    col += mix(uBottomColor, uTopColor, grad) / d;
+    t += d * STEP_MULT;
+    if(t > 50.0) break;
+  }
+  float widthNorm = uPillarWidth / 3.0;
+  col = tanh(col * uGlowAmount / widthNorm);
+  col -= fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) / 15.0 * uNoiseIntensity;
+  gl_FragColor = vec4(col * uIntensity, 1.0);
+}`,
+    uniforms: {
+      uTime: { value: 0 },
+      uResolution: { value: new THREE.Vector2(w, h) },
+      uTopColor: { value: parseColor('#CE603E') },
+      uBottomColor: { value: parseColor('#3D1A08') },
+      uIntensity: { value: 1.0 },
+      uGlowAmount: { value: 0.005 },
+      uPillarWidth: { value: 3.0 },
+      uPillarHeight: { value: 0.4 },
+      uNoiseIntensity: { value: 0.5 },
+      uRotCos: { value: 1.0 },
+      uRotSin: { value: 0.0 },
+      uPillarRotCos: { value: 1.0 },
+      uPillarRotSin: { value: 0.0 },
+      uWaveSin: { value: Math.sin(0.4) },
+      uWaveCos: { value: Math.cos(0.4) }
+    },
+    transparent: true, depthWrite: false, depthTest: false
+  });
+
+  const geo = new THREE.PlaneGeometry(2, 2);
+  const mesh = new THREE.Mesh(geo, material);
+  scene.add(mesh);
+
+  let timeVal = 0;
+  const speed = 0.3;
+
+  const resize = () => {
+    if (!container || !renderer) return;
+    const nw = container.clientWidth;
+    const nh = container.clientHeight;
+    renderer.setSize(nw, nh);
+    material.uniforms.uResolution.value.set(nw, nh);
+  };
+  window.addEventListener('resize', resize);
+
+  startLoop(8, _ => {
+    timeVal += 0.016 * speed;
+    material.uniforms.uTime.value = timeVal;
+    material.uniforms.uRotCos.value = Math.cos(timeVal * 0.3);
+    material.uniforms.uRotSin.value = Math.sin(timeVal * 0.3);
+    renderer.render(scene, camera);
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// SLIDE 13 — BEAMS (Three.js, custom vanilla port)
+// ─────────────────────────────────────────────────────────────
+function initBeams() {
+  const container = document.getElementById('beams-wrap');
+  const cw = container.clientWidth;
+  const ch = container.clientHeight;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+  } catch(e) { return; }
+  renderer.setSize(cw, ch);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setClearColor('#000000', 1);
+  container.appendChild(renderer.domElement);
+  renderer.domElement.style.position = 'absolute';
+  renderer.domElement.style.inset = '0';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, cw/ch, 0.1, 100);
+  camera.position.set(0, 0, 20);
+
+  // Noise GLSL
+  const noiseFn = `
+float random(in vec2 st){ return fract(sin(dot(st.xy, vec2(12.9898,78.233)))*43758.5453123); }
+float noise2(in vec2 st){
+  vec2 i=floor(st); vec2 f=fract(st);
+  float a=random(i), b=random(i+vec2(1,0)), c=random(i+vec2(0,1)), d=random(i+vec2(1,1));
+  vec2 u=f*f*(3.0-2.0*f);
+  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+}
+vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x,289.0);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+vec3 fade3(vec3 t){return t*t*t*(t*(t*6.0-15.0)+10.0);}
+float cnoise(vec3 P){
+  vec3 Pi0=floor(P),Pi1=Pi0+vec3(1.0);
+  Pi0=mod(Pi0,289.0); Pi1=mod(Pi1,289.0);
+  vec3 Pf0=fract(P),Pf1=Pf0-vec3(1.0);
+  vec4 ix=vec4(Pi0.x,Pi1.x,Pi0.x,Pi1.x),iy=vec4(Pi0.yy,Pi1.yy),iz0=Pi0.zzzz,iz1=Pi1.zzzz;
+  vec4 ixy=permute(permute(ix)+iy),ixy0=permute(ixy+iz0),ixy1=permute(ixy+iz1);
+  vec4 gx0=ixy0/7.,gy0=fract(floor(gx0)/7.)-0.5; gx0=fract(gx0);
+  vec4 gz0=vec4(0.5)-abs(gx0)-abs(gy0),sz0=step(gz0,vec4(0.0));
+  gx0-=sz0*(step(0.0,gx0)-0.5); gy0-=sz0*(step(0.0,gy0)-0.5);
+  vec4 gx1=ixy1/7.,gy1=fract(floor(gx1)/7.)-0.5; gx1=fract(gx1);
+  vec4 gz1=vec4(0.5)-abs(gx1)-abs(gy1),sz1=step(gz1,vec4(0.0));
+  gx1-=sz1*(step(0.0,gx1)-0.5); gy1-=sz1*(step(0.0,gy1)-0.5);
+  vec3 g000=vec3(gx0.x,gy0.x,gz0.x),g100=vec3(gx0.y,gy0.y,gz0.y);
+  vec3 g010=vec3(gx0.z,gy0.z,gz0.z),g110=vec3(gx0.w,gy0.w,gz0.w);
+  vec3 g001=vec3(gx1.x,gy1.x,gz1.x),g101=vec3(gx1.y,gy1.y,gz1.y);
+  vec3 g011=vec3(gx1.z,gy1.z,gz1.z),g111=vec3(gx1.w,gy1.w,gz1.w);
+  vec4 norm0=taylorInvSqrt(vec4(dot(g000,g000),dot(g010,g010),dot(g100,g100),dot(g110,g110)));
+  g000*=norm0.x;g010*=norm0.y;g100*=norm0.z;g110*=norm0.w;
+  vec4 norm1=taylorInvSqrt(vec4(dot(g001,g001),dot(g011,g011),dot(g101,g101),dot(g111,g111)));
+  g001*=norm1.x;g011*=norm1.y;g101*=norm1.z;g111*=norm1.w;
+  float n000=dot(g000,Pf0),n100=dot(g100,vec3(Pf1.x,Pf0.yz));
+  float n010=dot(g010,vec3(Pf0.x,Pf1.y,Pf0.z)),n110=dot(g110,vec3(Pf1.xy,Pf0.z));
+  float n001=dot(g001,vec3(Pf0.xy,Pf1.z)),n101=dot(g101,vec3(Pf1.x,Pf0.y,Pf1.z));
+  float n011=dot(g011,vec3(Pf0.x,Pf1.yz)),n111=dot(g111,Pf1);
+  vec3 fade_xyz=fade3(Pf0);
+  vec4 n_z=mix(vec4(n000,n100,n010,n110),vec4(n001,n101,n011,n111),fade_xyz.z);
+  vec2 n_yz=mix(n_z.xy,n_z.zw,fade_xyz.y);
+  return 2.2*mix(n_yz.x,n_yz.y,fade_xyz.x);
+}`;
+
+  const beamVert = `
+${noiseFn}
+uniform float time;
+uniform float uSpeed;
+uniform float uScale;
+varying float vNoise;
+varying vec2 vUv;
+varying vec3 vPos;
+// uv.x = 0 (left edge) to 1 (right edge) per beam; uv.y = 0 (bottom) to 1 (top)
+float getPos(vec3 pos) {
+  // pos.x varies per beam (-12 to +12), differentiating each beam's noise shape
+  vec3 noisePos = vec3(pos.x * 0.5, pos.y * 0.25, pos.z + time * uSpeed) * uScale;
+  return cnoise(noisePos);
+}
+void main() {
+  vUv = uv; vPos = position;
+  vec3 newPos = position;
+  newPos.z += getPos(position);
+  vNoise = getPos(position);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(newPos, 1.0);
+}`;
+
+  const beamFrag = `
+${noiseFn}
+uniform vec3 lightColor;
+uniform float uNoiseIntensity;
+varying float vNoise;
+varying vec2 vUv;
+varying vec3 vPos;
+void main() {
+  // vUv.x: 0=left edge, 0.5=center, 1=right edge of beam
+  float edge = abs(vUv.x - 0.5) * 2.0;          // 0 at center, 1 at edges
+  float core = pow(1.0 - edge, 4.0);              // bright center, dark edges
+  float halo = pow(max(1.0 - edge * 0.7, 0.0), 2.0) * 0.4; // softer outer glow
+  float glow = core + halo;
+  // Noise adds organic variation across the beam length
+  float n = 0.5 + 0.5 * abs(vNoise);             // 0.5-1.0
+  // Vertical fade: top and bottom fade out
+  float vy = vUv.y;                                // uv.y from makeBeamGeo: 0-1 along beam
+  float vertFade = smoothstep(0.0, 0.07, vy) * smoothstep(1.0, 0.93, vy);
+  float alpha = glow * n * vertFade * 0.65;
+  vec3 col = lightColor * glow * n;
+  float rn = noise2(gl_FragCoord.xy);
+  col -= rn / 15.0 * uNoiseIntensity;
+  gl_FragColor = vec4(col * alpha, alpha);
+}`;
+
+  // Create stacked beam planes
+  function makeBeamGeo(n, beamW, beamH) {
+    const geo = new THREE.BufferGeometry();
+    const segs = 80;
+    const numVerts = n * (segs+1) * 2;
+    const numFaces = n * segs * 2;
+    const positions = new Float32Array(numVerts * 3);
+    const indices = new Uint32Array(numFaces * 3);
+    const uvs = new Float32Array(numVerts * 2);
+    let vi = 0, ii = 0, ui = 0;
+    const totalW = n * beamW + (n-1) * 0.1;
+    const xBase = -totalW / 2;
+    for (let i = 0; i < n; i++) {
+      const xOff = xBase + i * (beamW + 0.1);
+      // uv.x = 0 (left) to 1 (right); uv.y = 0 (bottom) to 1 (top)
+      for (let j = 0; j <= segs; j++) {
+        const y = beamH * (j/segs - 0.5);
+        positions.set([xOff, y, 0, xOff+beamW, y, 0], vi*3);
+        uvs.set([0, j/segs, 1, j/segs], ui);
+        if (j < segs) {
+          const a=vi, b=vi+1, c=vi+2, d=vi+3;
+          indices.set([a,b,c,c,b,d], ii);
+          ii += 6;
+        }
+        vi += 2; ui += 4;
+      }
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geo.setIndex(new THREE.BufferAttribute(indices, 1));
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: beamVert,
+    fragmentShader: beamFrag,
+    uniforms: {
+      time: { value: 0 },
+      uSpeed: { value: 2.0 },
+      uScale: { value: 0.2 },
+      uNoiseIntensity: { value: 1.75 },
+      lightColor: { value: new THREE.Color('#f4f0e8') }
+    },
+    transparent: true, depthWrite: false,
+    side: THREE.DoubleSide, blending: THREE.AdditiveBlending
+  });
+
+  const geo = makeBeamGeo(12, 2, 15);
+  const beamMesh = new THREE.Mesh(geo, mat);
+  scene.add(beamMesh);
+
+  scene.add(new THREE.AmbientLight('#ffffff', 1));
+  const dirLight = new THREE.DirectionalLight('#ffffff', 1);
+  dirLight.position.set(0, 3, 10);
+  scene.add(dirLight);
+
+  const resize = () => {
+    if (!container) return;
+    const nw = container.clientWidth;
+    const nh = container.clientHeight;
+    camera.aspect = nw / nh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  };
+  window.addEventListener('resize', resize);
+
+  startLoop(6, _ => {
+    mat.uniforms.time.value += 0.016 * 0.1;
+    renderer.render(scene, camera);
+  });
+}
+
+// ── SideRays service spotlight cycling ───────────────────────
+const s10Services = [
+  ['https://mendozasantiago.netlify.app/public/images/services/fiscal.webp', 'Fiscal'],
+  ['https://mendozasantiago.netlify.app/public/images/services/legal-litigio.webp', 'Legal & Litigio'],
+  ['https://mendozasantiago.netlify.app/public/images/services/auditoria.webp', 'Auditoría'],
+  ['https://mendozasantiago.netlify.app/public/images/services/impuestos.webp', 'Impuestos'],
+  ['https://mendozasantiago.netlify.app/public/images/services/patrimonial.webp', 'Patrimonial'],
+  ['https://mendozasantiago.netlify.app/public/images/services/family-office.webp', 'Family Office'],
+  ['https://mendozasantiago.netlify.app/public/images/services/estructura-empresarial.webp', 'Estructura Empresarial'],
+  ['https://mendozasantiago.netlify.app/public/images/services/consultoria-negocios.webp', 'Consultoría de Negocios'],
+  ['https://mendozasantiago.netlify.app/public/images/services/administracion-operativa.webp', 'Administración Operativa'],
+];
+let s10Idx = 0;
+const s10Img = document.querySelector('#s10 .svc-img');
+const s10Lbl = document.querySelector('#s10 .svc-label');
+setInterval(() => {
+  s10Img.classList.add('fading');
+  s10Lbl.classList.add('fading');
+  setTimeout(() => {
+    s10Idx = (s10Idx + 1) % s10Services.length;
+    s10Img.src = s10Services[s10Idx][0];
+    s10Img.alt = s10Services[s10Idx][1];
+    s10Lbl.textContent = s10Services[s10Idx][1];
+    s10Img.classList.remove('fading');
+    s10Lbl.classList.remove('fading');
+  }, 300);
+}, 1500);
+</script>
+</body>
+</html>
